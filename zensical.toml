@@ -9,7 +9,7 @@
 # ------------------------------------------------------------
 [project]
 site_name = "Adaptive Interfaces"
-site_url = "https://adaptive-interfacesadaptive-sensor-testing.io/adaptive-sensor-testing/"
+site_url = "https://adaptive-interfaces.github.io/adaptive-sensor-testing/"
 repo_url = "https://github.com/adaptive-interfaces/adaptive-sensor-testing"
 repo_name = "adaptive-interfaces/adaptive-sensor-testing"
 site_description = "Project documentation"
