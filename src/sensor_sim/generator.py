@@ -58,9 +58,8 @@ def generate_batch(
         sensor_bias_hz = rng.uniform(-4.0, 4.0)
 
         for sample_index in range(cfg.batch_size):
-            temperature_celsius = (
-                cfg.base_temperature_celsius
-                + (sample_index * cfg.temperature_step_celsius)
+            temperature_celsius = cfg.base_temperature_celsius + (
+                sample_index * cfg.temperature_step_celsius
             )
 
             ideal_frequency_hz = _ptat_frequency_hz(

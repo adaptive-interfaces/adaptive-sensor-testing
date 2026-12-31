@@ -1,7 +1,9 @@
 # adaptive-sensor-testing
 
+Archived December 2026. No longer maintained.
+
 [![CI Status](https://github.com/adaptive-interfaces/adaptive-sensor-testing/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/adaptive-interfaces/adaptive-sensor-testing/actions/workflows/ci.yml)
-[![MIT](https://img.shields.io/badge/license-see%20LICENSE-yellow.svg)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Check Links](https://github.com/adaptive-interfaces/adaptive-sensor-testing/actions/workflows/links.yml/badge.svg?branch=main)](https://github.com/adaptive-interfaces/adaptive-sensor-testing/actions/workflows/links.yml)
 [![Dependabot](https://img.shields.io/badge/Dependabot-enabled-brightgreen.svg)](https://github.com/adaptive-interfaces/adaptive-sensor-testing/security)
 
@@ -49,7 +51,6 @@ adaptive-sensor-testing/
   SKILL.md              # spec for generating tests and anomaly reports
   MANIFEST.toml
   DECISIONS.md
-  LICENSE
   .agent/
     ao-config.toml
     ao-config-python.toml
@@ -109,11 +110,15 @@ code .
 ### In a VS Code terminal
 
 ```shell
+# reset uv cache only after suspected cache corruption or strange dependency errors
+# uv cache clean
+
 uv self update
 uv python pin 3.14
-uv sync --extra dev --extra docs --upgrade
+uv sync --upgrade
 
 uvx pre-commit install
+
 git add -A
 uvx pre-commit run --all-files
 # repeat if things change
@@ -140,13 +145,13 @@ uv run python -c "from sensor_sim.generator import GeneratorConfig, generate_bat
 uv run python -c "from sensor_sim.generator import GeneratorConfig, generate_batch; r=generate_batch('multi_sensor_divergence', GeneratorConfig(batch_size=800, num_sensors=3, seed=1)); print(r[-20:])"
 
 # run pytest
-uv run pytest --cov=sensor_sim --cov-report=term-missing --cov-report=xml
+uv run python -m pytest --cov=sensor_sim --cov-report=term-missing --cov-report=xml
 
 uv run ruff format .
 uv run ruff check . --fix
 uv run zensical build
 
-npx markdownlint-cli2 "**/*.md" "#.venv" "#site" "#dist" "#node_modules"
+npx markdownlint-cli2 --fix
 
 git add -A
 git commit -m "update"
@@ -179,11 +184,11 @@ Format Markdown files with Prettier extension.
 Then run:
 
 ```shell
-npx markdownlint-cli2 "**/*.md" "#.venv" "#site" "#dist" "#node_modules"
+npx markdownlint-cli2 --fix
 
 uvx skillcheck SKILL.md --min-desc-score 75
 ```
 
 ## License
 
-MIT © 2026 [Adaptive Interfaces](https://github.com/adaptive-interfaces)
+MIT 2026 [Adaptive Interfaces](https://github.com/adaptive-interfaces)

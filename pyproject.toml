@@ -14,9 +14,10 @@ dependencies = [
     "httpx", # WHY: HTTP client for making API requests.
     "pandas", # WHY: Data manipulation and analysis library.
     "rich", # WHY: Rich library for enhanced console output and logging.
+   # "ptat-sim", # WHY: Core simulation library for adaptive sensor testing.
 ]
 
-[project.optional-dependencies]
+[dependency-groups]
 # WHY: Optional dependency groups keep the core install clean and focused.
 dev = [
     # REQ.DEV.DEPS: External packages used for linting, testing, type checking, etc.

@@ -42,4 +42,6 @@ def test_multi_sensor_divergence_requires_multiple_sensors() -> None:
     except ValueError as exc:
         assert "num_sensors >= 2" in str(exc)
     else:
-        raise AssertionError("Expected ValueError for single-sensor divergence scenario")
+        raise AssertionError(
+            "Expected ValueError for single-sensor divergence scenario"
+        )

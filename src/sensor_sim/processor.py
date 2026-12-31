@@ -143,6 +143,7 @@ def detect_drift(
 
     return findings
 
+
 def detect_divergence(
     grouped: dict[str, list[SensorReading]],
     config: ProcessorConfig,
@@ -233,6 +234,7 @@ def detect_suspicious_trend(
             severity="low",
         )
     ]
+
 
 def analyze_batch(
     readings: list[SensorReading],

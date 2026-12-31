@@ -49,7 +49,9 @@ def test_analyze_batch_detects_spike() -> None:
             max_delta = delta
             max_idx = i
 
-    print(f"\nSPIKE DEBUG: max_ratio={max_ratio:.6f}, max_delta={max_delta:.2f} Hz at sample {max_idx}")
+    print(
+        f"\nSPIKE DEBUG: max_ratio={max_ratio:.6f}, max_delta={max_delta:.2f} Hz at sample {max_idx}"
+    )
     assert "spike" in kinds
 
 
