@@ -46,7 +46,7 @@ jobs:
 
       - name: B1) Lint markdown files
         # WHY: Enforce consistent formatting in normative schema docs and README.
-        uses: DavidAnson/markdownlint-cli2-action@v23
+        uses: DavidAnson/markdownlint-cli2-action@v25
         with:
           globs: "**/*.md"
 
